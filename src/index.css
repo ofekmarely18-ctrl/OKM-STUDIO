@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #0c0a09;
+  --color-espresso-2: #17110b;
+  --color-brass: #c6a15b;
+  --color-brass-soft: #e3cfa6;
+  --color-champagne: #ead5a6;
+  --color-cream: #faf6ef;
+  --color-ink: #2a231e;
+
+  --font-serif-he: "Frank Ruhl Libre", Georgia, serif;
+  --font-sans-he: "Assistant", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-espresso);
+  color: #ece5d8;
+  font-family: var(--font-sans-he);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Visible focus for keyboard users (accessibility 5568) */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  background: var(--color-brass);
+  color: #17110b;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Cinematic entrance — CSS-based so it can never get stuck mid-animation */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-rise {
+  opacity: 0;
+  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scrollBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+.scroll-bob {
+  animation: scrollBob 1.8s ease-in-out infinite;
+}
+
+/* Accessibility menu toggles (applied on <html>) */
+:root.a11y-contrast {
+  filter: contrast(1.22) saturate(1.05);
+}
+:root.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+:root.a11y-readable,
+:root.a11y-readable * {
+  font-family: Arial, "Assistant", system-ui, sans-serif !important;
+  letter-spacing: 0.01em !important;
+}
+:root.a11y-nomotion *,
+:root.a11y-nomotion *::before,
+:root.a11y-nomotion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
