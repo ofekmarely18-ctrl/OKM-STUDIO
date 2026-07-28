@@ -29,6 +29,7 @@ body {
   font-family: var(--font-sans-he);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 /* Lenis smooth scroll */

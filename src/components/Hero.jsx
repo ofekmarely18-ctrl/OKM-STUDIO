@@ -44,8 +44,8 @@ export default function Hero() {
       {/* Top navigation */}
       <header className="absolute inset-x-0 top-0 z-20">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-10 md:py-7">
-          <a href="#hero" className="font-display text-2xl font-semibold tracking-[0.14em] text-brass-soft md:text-3xl">
-            OKM <span className="text-sm font-normal tracking-[0.5em] text-brass/70">STUDIO</span>
+          <a href="#hero" className="font-display text-xl font-semibold tracking-[0.14em] text-brass-soft sm:text-2xl md:text-3xl">
+            OKM <span className="text-xs font-normal tracking-[0.3em] text-brass/70 sm:text-sm sm:tracking-[0.5em]">STUDIO</span>
           </a>
           <div className="flex items-center gap-8">
             <ul className="hidden items-center gap-8 text-sm text-brass-soft/80 md:flex">
@@ -68,12 +68,12 @@ export default function Hero() {
         id="hero"
         className="relative z-10 mx-auto flex min-h-[100dvh] max-w-5xl flex-col items-center justify-center px-6 text-center"
       >
-        <p className="hero-rise mb-6 text-xs font-semibold uppercase tracking-[0.55em] text-brass md:text-sm" style={{ animationDelay: '0.25s' }}>
+        <p className="hero-rise mb-6 text-xs font-semibold uppercase tracking-[0.35em] text-brass sm:tracking-[0.55em] md:text-sm" style={{ animationDelay: '0.25s' }}>
           סטודיו לאתרי יוקרה
         </p>
 
         <h1
-          className="hero-rise font-serif-he text-[2.6rem] font-medium leading-[1.15] text-[#f4ecdd] md:text-7xl"
+          className="hero-rise font-serif-he text-[1.75rem] font-medium leading-[1.2] text-[#f4ecdd] sm:text-5xl md:text-7xl"
           style={{ animationDelay: '0.4s' }}
         >
           נוכחות דיגיטלית ברמה
@@ -81,7 +81,7 @@ export default function Hero() {
           <span className="text-brass-soft">שלא רואים כל יום</span>
         </h1>
 
-        <p className="hero-rise mt-7 max-w-xl text-base leading-relaxed text-brass-soft/80 md:text-xl" style={{ animationDelay: '0.6s' }}>
+        <p className="hero-rise mt-7 w-full max-w-xl text-base leading-relaxed text-brass-soft/80 md:text-xl" style={{ animationDelay: '0.6s' }}>
           למלונות, נדל״ן ומותגי יוקרה — חוויה דיגיטלית קולנועית שנבנית בדיוק כמו
           שהמותג שלכם ראוי לה.
         </p>
